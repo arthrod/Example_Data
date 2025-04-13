@@ -31,9 +31,9 @@ import uuid
 from os import path
 import time
 import urllib
-import random
 
 import feedparser
+import secrets
 
 # Constants
 kAPI_wait_time = 5
@@ -177,7 +177,7 @@ def main():
              "Note that new lines will be *appended* to this file, rather than recreated.")
 
     options = parser.parse_args()
-    random.seed(0)
+    secrets.SystemRandom().seed(0)
     # an initial pause just in case this script is used in a loop in a bash script
     time.sleep(kAPI_wait_time)
     base_query_url = "https://export.arxiv.org/api/query?"
@@ -228,7 +228,7 @@ def main():
                 calibration_list = []
                 if len(json_list) > 2:
                     for one_document_jsonl in json_list:
-                        include_in_training = random.randint(0, 1)
+                        include_in_training = secrets.SystemRandom().randint(0, 1)
                         if include_in_training == 1:
                             training_list.append(one_document_jsonl)
                         else:
