@@ -16,7 +16,7 @@ import time
 import numpy as np
 import glob
 import os
-import random
+import secrets
 
 
 def get_data(filename_with_path):
@@ -63,9 +63,9 @@ if __name__ == "__main__":
 
     args = parser.parse_args()
 
-    random.seed(args.seed)
+    secrets.SystemRandom().seed(args.seed)
     filenames = glob.glob(f"{args.input_dir}/*.jsonl")
-    random.shuffle(filenames)
+    secrets.SystemRandom().shuffle(filenames)
     print(f"Total tasks: {len(filenames)}")
     # 20% as eval:
     eval_filenames = filenames[0:int(len(filenames)*0.2)]

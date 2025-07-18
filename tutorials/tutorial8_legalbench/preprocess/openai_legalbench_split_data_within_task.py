@@ -12,7 +12,7 @@ import time
 import numpy as np
 import glob
 import os
-import random
+import secrets
 
 
 def get_data(filename_with_path):
@@ -47,7 +47,7 @@ if __name__ == "__main__":
 
     args = parser.parse_args()
 
-    random.seed(args.seed)
+    secrets.SystemRandom().seed(args.seed)
     filenames = glob.glob(f"{args.input_dir}/*.jsonl")
     print(f"Total tasks: {len(filenames)}")
 
@@ -56,7 +56,7 @@ if __name__ == "__main__":
         input_data_json_list = get_data(input_filename)
         all_data.extend(input_data_json_list)
 
-    random.shuffle(all_data)
+    secrets.SystemRandom().shuffle(all_data)
 
     # (The percentage split in the tutorial is arbitrary, with 20% as eval.
     # Feel free to experiment with other splits to examine the behavior of Reexpress over varying data size splits.

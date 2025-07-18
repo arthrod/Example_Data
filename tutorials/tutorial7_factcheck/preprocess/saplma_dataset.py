@@ -8,9 +8,9 @@ import argparse
 import codecs
 import json
 import uuid
-import random
 from os import path
 import csv
+import secrets
 
 
 def save_json_lines(filename_with_path, json_list):
@@ -76,7 +76,7 @@ def main():
         help="JSON lines output file for label display names. Must have the ending .jsonl")
 
     options = parser.parse_args()
-    random.seed(0)
+    secrets.SystemRandom().seed(0)
 
     json_list = get_data(options.input_data_path, options.input_data_file)
     formatted_string2label = {'error': 0, 'acceptable': 1}
